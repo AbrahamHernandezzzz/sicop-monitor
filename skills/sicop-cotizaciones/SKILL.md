@@ -11,7 +11,8 @@ description: Monitor privado de SICOP (Costa Rica) para licitaciones de aire aco
 devuelven JSON. Antes de cualquier otro paso ejecute `python "${CLAUDE_SKILL_DIR}\scripts\sicop.py" init`: devuelve
 `datos` (carpeta de datos, `<DATOS>`; por defecto `%USERPROFILE%\SICOP`), `corridas`, `seguimiento`, `ofertas`,
 `hoy` y `panel`. La configuración y los datos del usuario están en `<DATOS>` y nunca dentro de la carpeta de la
-skill (una actualización la reemplaza).
+skill (una actualización la reemplaza). Si `python` no responde, use la ruta de Python que aparece en
+`%USERPROFILE%\SICOP\sicop.cmd`, o directamente ese atajo: `& "$env:USERPROFILE\SICOP\sicop.cmd" <comando>`.
 Fechas y horas siempre en hora de Costa Rica (UTC-6).
 
 ## Reglas que nunca se rompen
@@ -50,36 +51,49 @@ Cargue en UNA llamada de ToolSearch:
 
 ## Modo 0 · Instalación (una vez por computadora)
 
-Cuando el usuario pida instalar o configurar SICOP. Haga los pasos en orden y diga qué falta al final.
+Cuando el usuario pida instalar o configurar SICOP. Haga los pasos en orden; pregunte solo lo que necesita del
+usuario; al final diga qué quedó listo y qué falta. Todo es repetible: si algo ya está hecho, no lo duplique.
 
-1. **Python 3.10+:** `python --version`. Si falta, pida permiso al usuario para instalarlo con
-   `winget install -e --id Python.Python.3.12` (o que lo instale desde python.org marcando "Add python.exe to PATH").
-2. **Dependencia:** `python -m pip install --user --upgrade reportlab`.
-3. **Carpeta de datos:** `python "${CLAUDE_SKILL_DIR}\scripts\sicop.py" init`. Crea `<DATOS>` con `config\` (plantillas),
-   `data\` y los atajos `sicop.cmd` y `Abrir panel SICOP.cmd`. Luego `python "${CLAUDE_SKILL_DIR}\scripts\sicop.py" selftest`.
-4. **Contraseña del panel (la pone el usuario, nunca Claude):** pídale que ejecute en PowerShell
-   `& "$env:USERPROFILE\SICOP\sicop.cmd" set-password` (con la ruta de `<DATOS>` si es otra). No escriba, lea ni
-   guarde la contraseña.
-5. **Datos de la empresa:** pida nombre, razón social y cédula jurídica y escríbalos en `<DATOS>\config\config.json`
-   (`empresa`). Ofrezca completar `<DATOS>\config\perfil_empresa.md` (zonas, capacidades, montos) con lo que el
-   usuario diga. Las tarifas (`tarifas.json`) quedan para después.
-6. **Programados:** cargue con ToolSearch
-   `select:mcp__scheduled-tasks__list_scheduled_tasks,mcp__scheduled-tasks__create_scheduled_task`.
-   Liste los existentes; si ya hay tareas `sicop-busqueda-diaria` o `sicop-seguimiento`, no las duplique.
-   Cree las dos con el texto EXACTO del bloque "Instrucción" de cada archivo:
+1. **Python 3.10+:** pruebe `python --version`, `py --version` y
+   `"$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe"`. Si no hay, pida permiso al usuario e instálelo con
+   `winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements`
+   (o que lo instale él desde python.org marcando "Add python.exe to PATH"). Un Python recién instalado no está en el
+   PATH de esta sesión: use su ruta completa hasta el final y, en el resumen, pida reiniciar la app de Claude.
+2. **Código y dependencia:** si no se corrió `instalar.ps1`, ejecútelo desde la carpeta del repo con
+   `powershell -ExecutionPolicy Bypass -File instalar.ps1 -SinPassword`. Instala `reportlab`, copia la skill a
+   `%USERPROFILE%\.claude\skills\sicop-cotizaciones` y crea `<DATOS>` (`config\`, `data\` y los atajos
+   `sicop.cmd` y `Abrir panel SICOP.cmd`, que ya llevan la ruta completa de Python).
+3. **Datos de la empresa:** pida nombre comercial, razón social y cédula jurídica y escríbalos en
+   `<DATOS>\config\config.json` (`empresa`). Si el usuario no los tiene, déjelos "PENDIENTE" y dígalo. Ofrezca
+   completar `<DATOS>\config\perfil_empresa.md` (zonas, servicios, capacidades, montos) con lo que el usuario diga,
+   sin inventar. Las tarifas (`tarifas.json`) quedan para después.
+4. **Contraseña del panel (la pone el usuario, nunca Claude):** si tiene una herramienta para abrir una terminal
+   al usuario (por ejemplo `run_in_terminal`), ábrala con `& "$env:USERPROFILE\SICOP\sicop.cmd" set-password`;
+   si no, déle ese comando para PowerShell. No escriba, pida, lea ni guarde la contraseña. Cuando el usuario diga que
+   terminó, confírmelo con `selftest` (`credenciales_panel: ok`).
+5. **Programados:** cargue con ToolSearch
+   `select:mcp__scheduled-tasks__list_scheduled_tasks,mcp__scheduled-tasks__create_scheduled_task,mcp__scheduled-tasks__run_scheduled_task`.
+   Liste los existentes; si ya hay `sicop-busqueda-diaria` o `sicop-seguimiento`, no los duplique.
+   Cree los dos con el texto EXACTO del bloque "Instrucción" de cada archivo como `prompt`:
 
    | taskId | title | cronExpression | prompt |
    |---|---|---|---|
    | `sicop-busqueda-diaria` | SICOP · búsqueda diaria | `0 7 * * 1-5` | `${CLAUDE_SKILL_DIR}\programados\busqueda_diaria.md` |
    | `sicop-seguimiento` | SICOP · seguimiento | `15,45 7-17 * * 1-5` | `${CLAUDE_SKILL_DIR}\programados\seguimiento.md` |
 
-   El cron es hora LOCAL de la computadora: si no está en hora de Costa Rica, ajústelo y dígalo. Explique al
-   usuario que los Programados corren solo con la app de Claude abierta y la computadora encendida; si la app
-   estaba cerrada, corren al abrirla.
-7. **Chrome:** el usuario debe tener la extensión Claude in Chrome conectada y permitir `sicop.go.cr` la primera vez.
-8. **Resumen:** ruta de datos, atajo del panel (`<DATOS>\Abrir panel SICOP.cmd`, `http://127.0.0.1:8787`), las dos
-   tareas creadas y lo que sigue pendiente (contraseña, cédula, perfil, tarifas, cuenta de proveedor para el buzón).
-   Ofrezca correr una búsqueda ahora (Modo A) para probar.
+   El cron es hora LOCAL de la computadora: si la zona horaria no es la de Costa Rica (UTC-6), ajústelo y dígalo.
+   Si esas herramientas no existen en esta sesión, déle al usuario los pasos para crearlos en la app de Claude
+   (Programados → Nueva tarea) con ese título, horario y texto. Explique que corren solo con la app de Claude
+   abierta y la computadora encendida; si la app estaba cerrada, corren al abrirla.
+6. **Chrome:** cargue `select:mcp__claude-in-chrome__tabs_context_mcp` y llámelo. Si responde, la extensión está
+   conectada. Si no, explique: abrir Chrome, hacer clic en el ícono de Claude (extensiones) e iniciar sesión con la
+   misma cuenta de la app; instalarla desde la Chrome Web Store si no aparece. La primera vez que Claude abra SICOP
+   habrá que permitir el sitio `sicop.go.cr`.
+7. **Verificación y resumen:** `selftest` y la lista de Programados. Resuma en pocas líneas: carpeta de datos,
+   panel (`<DATOS>\Abrir panel SICOP.cmd` → `http://127.0.0.1:8787`), tareas creadas con su próximo horario y lo
+   que falta (contraseña, cédula, perfil, tarifas, Chrome, cuenta de proveedor para el buzón, reiniciar la app si se
+   instaló Python). Ofrezca una prueba ahora con `run_scheduled_task` de `sicop-busqueda-diaria` ("Ejecutar ahora"):
+   confirma que el Programado encuentra la skill y deja la primera búsqueda hecha.
 
 ---
 

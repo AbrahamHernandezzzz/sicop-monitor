@@ -41,27 +41,43 @@ Programado 7:00 (L-V)          Usted (panel local)          Programado cada 30 m
 
 ## Instalación
 
-### Opción 1 · Pedírselo a Claude (recomendada)
+### Opción 1 · Un solo prompt (recomendada)
 
-En la app de Claude, pestaña **Code**, abra una sesión nueva y escriba:
+En la computadora donde va a correr, abra la app de Claude, pestaña **Code**, inicie una sesión nueva, pegue
+este texto y acepte los permisos que pida. Claude hace todo:
+
+- descarga el repo;
+- instala Python, si falta y usted lo autoriza;
+- instala la skill;
+- crea la carpeta de datos;
+- le pide los datos de la empresa;
+- crea las dos tareas programadas;
+- revisa Claude in Chrome;
+- verifica que todo quedó bien.
+
+Usted solo escribe la contraseña del panel, en una terminal y no en el chat. El texto también está en
+[PROMPT_INSTALACION.md](PROMPT_INSTALACION.md).
 
 ```
-Instala SICOP: clona https://github.com/AbrahamHernandezzzz/sicop-monitor en %USERPROFILE%\sicop-monitor,
-ejecuta "powershell -ExecutionPolicy Bypass -File instalar.ps1 -SinPassword" dentro de esa carpeta,
-y luego lee %USERPROFILE%\.claude\skills\sicop-cotizaciones\SKILL.md y sigue el Modo 0 (instalación y Programados).
-```
+Instala y deja funcionando en esta computadora el monitor de licitaciones SICOP de
+https://github.com/AbrahamHernandezzzz/sicop-monitor. Hazlo tú de principio a fin y pregúntame solo lo que necesites de mí.
 
-Claude hace lo siguiente:
+1. Descarga el repo en %USERPROFILE%\sicop-monitor: con "git clone" si hay git; si no, descarga
+   https://github.com/AbrahamHernandezzzz/sicop-monitor/archive/refs/heads/main.zip y deja su contenido
+   (lo que está dentro de la carpeta sicop-monitor-main del ZIP) directamente en %USERPROFILE%\sicop-monitor.
+   Si la carpeta ya existe, actualízala (git pull o ZIP nuevo). Nunca borres %USERPROFILE%\SICOP: ahí están los datos.
+2. Si no hay Python 3.10 o superior, pídeme permiso e instálalo con winget (Python.Python.3.12).
+3. Dentro de %USERPROFILE%\sicop-monitor ejecuta:
+   powershell -ExecutionPolicy Bypass -File instalar.ps1 -SinPassword
+4. Lee %USERPROFILE%\.claude\skills\sicop-cotizaciones\SKILL.md y sigue completo el "Modo 0 · Instalación":
+   datos de la empresa, contraseña del panel (la escribo yo en una terminal, nunca en el chat),
+   las dos tareas programadas (búsqueda lunes a viernes 7:00 y seguimiento cada 30 minutos),
+   revisión de Claude in Chrome y verificación final.
+5. Termina con un resumen corto de qué quedó listo y qué falta, y pregúntame si quiero hacer ya la primera
+   búsqueda de prueba con "Ejecutar ahora".
 
-1. Instala la skill y la dependencia `reportlab`.
-2. Crea la carpeta de datos `%USERPROFILE%\SICOP`.
-3. Le pide los datos de la empresa.
-4. Crea los dos Programados.
-
-Usted solo tiene que poner la contraseña del panel:
-
-```powershell
-& "$env:USERPROFILE\SICOP\sicop.cmd" set-password
+Reglas: no presentes ofertas, no inicies sesión en SICOP ni en otros sitios, no evadas CAPTCHA ni controles,
+no escribas ni guardes contraseñas.
 ```
 
 ### Opción 2 · Manual
@@ -71,7 +87,7 @@ Usted solo tiene que poner la contraseña del panel:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\instalar.ps1
    ```
-3. En Claude (pestaña Code) escriba: **Configura los Programados de SICOP**.
+3. En Claude (pestaña Code) escriba: **Configura los Programados de SICOP**. Claude sigue el Modo 0 de la skill.
 
 ### Opción 3 · Como plugin de Claude Code
 
@@ -160,6 +176,8 @@ skills/sicop-cotizaciones/
   panel/                     server.py y estilos del panel local
   plantillas/config/         config.json, perfil_empresa.md y tarifas.json iniciales
 instalar.ps1                 instalación en Windows
+PROMPT_INSTALACION.md        prompt para que Claude instale todo en un paso
+LICENSE                      MIT
 ```
 
 ## Comandos útiles
@@ -188,3 +206,8 @@ Nueva · En análisis · Pendiente de aprobación · Aprobada para presentar · 
 Pendiente de autorización de presentación · Presentación pendiente · Oferta presentada · En evaluación ·
 Requiere subsanación · Adjudicada · No adjudicada · Vencida · Cancelada · Pendiente de verificación.
 Cada cambio queda en el historial con fecha, fuente y evidencia.
+
+## Licencia
+
+[MIT](LICENSE). Puede usar, copiar, modificar y distribuir este código libremente, manteniendo el aviso de
+copyright. Se entrega "tal cual", sin garantías.

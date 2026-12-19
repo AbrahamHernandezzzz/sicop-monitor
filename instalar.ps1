@@ -32,7 +32,11 @@ if (-not (Test-Path (Join-Path $Origen 'SKILL.md'))) {
 # 1. Python ---------------------------------------------------------------
 Write-Paso "1/4 Python"
 $py = $null
-foreach ($candidato in @('python', 'py')) {
+# PATH first; then the usual install folders (a Python installed a moment ago is not on this window's PATH yet).
+$candidatos = @('python', 'py')
+$candidatos += @(Get-ChildItem -Path "$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe", "$env:ProgramFiles\Python3*\python.exe" -ErrorAction SilentlyContinue |
+    Sort-Object FullName -Descending | ForEach-Object { $_.FullName })
+foreach ($candidato in $candidatos) {
     try {
         $version = & $candidato --version 2>&1
         if ($LASTEXITCODE -eq 0 -and "$version" -match 'Python 3\.(\d+)') {

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -41,9 +42,12 @@ def _write_launchers() -> None:
     if os.name != "nt" or ROOT == CODE_DIR:
         return
     script = CODE_DIR / "scripts" / "sicop.py"
+    exe = Path(sys.executable)  # absolute path: works even when python is not on PATH yet
+    if exe.name.lower() == "pythonw.exe" and (exe.parent / "python.exe").exists():
+        exe = exe.parent / "python.exe"  # the panel runs under pythonw; the launchers need a console
     files = {
-        "sicop.cmd": f'@echo off\r\npython "{script}" %*\r\n',
-        "Abrir panel SICOP.cmd": f'@echo off\r\npython "{script}" panel --open\r\n',
+        "sicop.cmd": f'@echo off\r\n"{exe}" "{script}" %*\r\n',
+        "Abrir panel SICOP.cmd": f'@echo off\r\n"{exe}" "{script}" panel --open\r\n',
     }
     for name, content in files.items():
         target = ROOT / name
