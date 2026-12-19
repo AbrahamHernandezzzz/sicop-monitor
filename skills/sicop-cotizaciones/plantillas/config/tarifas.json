@@ -1,0 +1,35 @@
+{
+  "_instrucciones": "Llene estas tarifas cuando las tenga. Mientras 'activo' sea false, Claude NO calcula precios: deja 'Pendiente de cotizacion'. Cuando sea true, Claude solo calcula con estas tarifas y lo marca 'Precio calculado - pendiente de revision'. Montos en colones sin IVA.",
+  "activo": false,
+  "moneda": "CRC",
+  "iva_porcentaje": 13,
+  "margen_porcentaje": null,
+  "mano_de_obra": {
+    "hora_tecnico": null,
+    "hora_ingeniero": null
+  },
+  "servicios": {
+    "mantenimiento_preventivo_mini_split_hasta_24000_btu": null,
+    "mantenimiento_preventivo_mini_split_mas_24000_btu": null,
+    "mantenimiento_preventivo_piso_cielo": null,
+    "mantenimiento_preventivo_cassette": null,
+    "mantenimiento_correctivo_diagnostico": null,
+    "instalacion_mini_split_hasta_12000_btu": null,
+    "instalacion_mini_split_18000_24000_btu": null,
+    "instalacion_piso_cielo_36000_60000_btu": null,
+    "desinstalacion_reinstalacion": null,
+    "recarga_refrigerante_por_libra": null
+  },
+  "equipos": {
+    "_nota": "Precio de suministro por equipo (sin instalacion). Ej: 'mini_split_inverter_12000_btu': 350000",
+    "mini_split_inverter_12000_btu": null,
+    "mini_split_inverter_18000_btu": null,
+    "mini_split_inverter_24000_btu": null,
+    "piso_cielo_inverter_36000_btu": null
+  },
+  "viaticos": {
+    "gam": 0,
+    "fuera_gam_por_dia": null,
+    "por_km": null
+  }
+}

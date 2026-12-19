@@ -1,0 +1,85 @@
+{
+ "empresa": {
+  "nombre": "PENDIENTE - nombre comercial de la empresa",
+  "razon_social": "PENDIENTE",
+  "cedula_juridica": "PENDIENTE",
+  "cobertura": "Todo Costa Rica",
+  "nota": "La cedula juridica se usa para saber si una adjudicacion fue para nosotros. Completar antes de usar el seguimiento."
+ },
+ "busqueda": {
+  "palabras_clave": [
+   "aire acondicionado",
+   "aires acondicionados",
+   "acondicionador",
+   "climatizacion",
+   "refrigeracion",
+   "mini split",
+   "minisplit",
+   "split",
+   "chiller",
+   "hvac",
+   "ventilacion",
+   "condensadora",
+   "evaporador",
+   "enfriamiento"
+  ],
+  "codigos_clasificacion": {
+   "401017": "Equipo de enfriamiento / aires acondicionados y sus partes",
+   "7210151": "Servicios de instalacion, mantenimiento y reparacion de aire acondicionado",
+   "721512": "Servicios de HVAC (calefaccion, ventilacion y aire acondicionado)",
+   "401015": "Equipo de ventilacion y circulacion de aire"
+  },
+  "meses_publicacion_atras": 4,
+  "meses_apertura_adelante": 8,
+  "max_detalles_por_corrida": 40,
+  "estados_sicop_cerrados": [
+   "En evaluación",
+   "Adjudicado",
+   "Acto Final en Firme",
+   "Desierto",
+   "Infructuoso",
+   "Contrato",
+   "Contrato finalizado",
+   "Cancelado",
+   "Revocado",
+   "Readjudicado",
+   "Sin efecto"
+  ],
+  "nota_palabras_clave": "SICOP busca cualquier palabra de la frase; el colector solo conserva resultados cuyo titulo contiene TODAS las palabras (por raiz de 7 letras, sin tildes). Use frases cortas."
+ },
+ "panel": {
+  "host": "127.0.0.1",
+  "port": 8787,
+  "sesion_horas": 8,
+  "max_intentos_login": 5,
+  "bloqueo_minutos": 15
+ },
+ "seguimiento": {
+  "intervalo_minutos": 30,
+  "estados_a_seguir": [
+   "Aprobada para presentar",
+   "Pendiente de autorización de presentación",
+   "Presentación pendiente",
+   "Oferta presentada",
+   "En evaluación",
+   "Requiere subsanación",
+   "Pendiente de verificación"
+  ],
+  "cron": "15,45 7-17 * * 1-5",
+  "nota": "El intervalo real lo define el Programado (cron). 15,45 7-17 = cada 30 min de 7:15 a 17:45, lunes a viernes, sin chocar con la búsqueda de las 7:00."
+ },
+ "reportes": {
+  "dias_proximos_a_vencer": 5,
+  "informe_semanal_dia": "viernes"
+ },
+ "backups": {
+  "mantener": 30
+ },
+ "zona_horaria_utc_offset": -6,
+ "data_dir": "data",
+ "buzon": {
+  "habilitado": false,
+  "nota": "Poner true cuando exista la cuenta de proveedor. Claude solo lee el buzón si una persona ya inició sesión en SICOP (Firma Digital) en Chrome; nunca inicia sesión ni guarda credenciales."
+ },
+ "busqueda_cron": "0 7 * * 1-5"
+}
