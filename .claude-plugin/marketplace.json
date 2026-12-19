@@ -1,0 +1,13 @@
+{
+  "name": "sicop-monitor",
+  "owner": { "name": "AbrahamHernandezzzz" },
+  "metadata": { "description": "Monitor de licitaciones de aire acondicionado en SICOP (Costa Rica) para Claude." },
+  "plugins": [
+    {
+      "name": "sicop-cotizaciones",
+      "source": "./",
+      "description": "Búsqueda diaria y seguimiento de licitaciones de A/C en SICOP con panel local de aprobación.",
+      "version": "1.0.0"
+    }
+  ]
+}

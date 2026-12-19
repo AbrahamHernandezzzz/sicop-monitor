@@ -1,0 +1,9 @@
+{
+  "name": "sicop-cotizaciones",
+  "version": "1.0.0",
+  "description": "Monitor de SICOP (Costa Rica) para licitaciones de aire acondicionado: búsqueda diaria, análisis sin inventar datos, PDF por oportunidad, panel local de aprobación y seguimiento con evidencia. Incluye la instalación de los Programados.",
+  "author": { "name": "AbrahamHernandezzzz" },
+  "homepage": "https://github.com/AbrahamHernandezzzz/sicop-monitor",
+  "repository": "https://github.com/AbrahamHernandezzzz/sicop-monitor",
+  "keywords": ["sicop", "costa-rica", "licitaciones", "aire-acondicionado", "compras-publicas"]
+}

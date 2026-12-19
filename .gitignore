@@ -1,0 +1,14 @@
+# Datos y configuración del usuario: viven en %USERPROFILE%\SICOP, nunca en el repo
+data/
+config/
+*.db
+*.db-journal
+panel_auth.json
+TEST_CREDENTIALS*
+.env
+# Python
+__pycache__/
+*.pyc
+# Sistema
+Thumbs.db
+.DS_Store
